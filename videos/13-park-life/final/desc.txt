@@ -1,0 +1,16 @@
+the human voice and face you see are real, and the idea is his: he saw a shirt with a trumpet player on it, liked the style, and wanted a whole park full of people drawn that way. but.. the park, the pictures, the editing and the music were made by an AI (Claude), working from what he asked for, and then cut to what he said (nothing he says was scripted).
+
+park life: a city park in the style of a mid-century jazz poster. about 250 people at once in summer, 31 kinds of them. everyone has an arc: they arrive through a gate or up from the metro, do a few things, and go home. click on anyone to follow their visit. there is a winter park, and a night version of the summer one. it is a plain web page drawn by code: no image files, no libraries. free and open source (MIT).
+
+see it: https://dglittle.github.io/park-life/
+the code: https://github.com/dglittle/park-life
+
+each kind of visitor is one small file written against a little character API (the juggler's file, shown whole, is 33 lines). nine of the characters were drawn by other AI sessions working only from the guide: the pogo kid, the double-dutch skippers and the pigeon feeder by Claude Fable; the unicyclist, the drum majorette and the tug of war by Claude Opus; the birdwatcher, the magician and the chess players by Astra (OpenAI).
+
+the music is the park's own band (trumpet, sax, bass, drums) at the park's tempo, 107 beats a minute. it was written as code too, and played by FluidSynth with the MuseScore General sound font.
+
+the shirt shown at the start is a frame from someone else's youtube video. the design is not ours, and we don't know whose it is.
+
+how this video was made (the code, the full session log, all the tricks; MIT): https://github.com/dglittle/explainer-videos/tree/main/videos/13-park-life
+
+v0.1. still an attempt, to be improved upon.

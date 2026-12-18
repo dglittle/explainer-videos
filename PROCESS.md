@@ -54,6 +54,16 @@ Machines in the logs: "the box" = a small Linux server (4 GB, no GPU: checks, pa
   "v0.1. still an attempt, to be improved upon." Titles end with ", v0.1". Since Nov 2026 each description also links this repo.
 - Outward-facing things (publishing, installing apps on his Mac) only when he asks; say what you installed.
 
+## The unscripted way (13-park-life)
+Greg, Dec 2026: "whereas in the past I've had you write stuff for me to say, I think it would work better if you write a kind of
+high-level suggestion of what to say/talk-about for each section … (I think they'll be more 'authentic' sounding)". So:
+1. Split the video into a few bits. For each, film a *guide* picture and write what it shows plus three or four things he *could* say.
+2. A studio page plays each guide film with his webcam in the circle where it will sit; he talks over it, one take per bit.
+3. Transcribe with word times (whisper). Shorten only the long pauses (over 1.25 s → 0.85 s); keep his restarts and "anyway"s.
+4. Plan the final pictures to his words, then film them again: the thing appears as he names it. Put it on a musical grid if
+   there is music (here every cut is on a bar), and let the instruments that carry the tune play only where he isn't talking.
+5. Draft on the shelf, his word, publish, as always. He may ask for one more thing after seeing it (here: show the shirt).
+
 ## Keep a log
 Each video folder has a `README.md` written as you go: what Greg asked (his words), what you did, the numbers, bugs and how they were
 found. It's what makes the next video fast — and it's how this repo teaches future sessions.

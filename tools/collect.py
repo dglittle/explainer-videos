@@ -43,6 +43,8 @@ VIDEOS = [
   # 12-shelf was added with its own videos/12-shelf/work/collect-12.py (same rules); this entry keeps it in a full rebuild
   ('12-shelf', 'shelf-video', [], ['shf1'],
    [('d-KngLVobEs', 'syncing with a shelf, v0.1')], ['desc-shelf-v01.txt']),
+  # 13-park-life is NOT rebuilt from here: its own videos/13-park-life/work/collect-13.py has the rules (it keeps shots/,
+  # which SKIP_DIRS below drops, and leaves out the park's built pages). Run that after a full rebuild.
 ]
 
 SKIP_DIRS = {'node_modules', '.venv', 'chk', 'pub', 'frames', '.airport-uploads', '__pycache__', '.git', 'edit', 'trim',

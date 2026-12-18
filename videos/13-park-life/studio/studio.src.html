@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Park Life · the studio</title>
+<style>
+  :root { --ink: #1c1b2e; --cream: #f7ecd4; --red: #e8452c; --gold: #f4a11d; --teal: #1f9488; --dim: #8d8a9c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--cream); font: 16px/1.45 Futura, "Century Gothic", "Trebuchet MS", sans-serif; }
+  button, select, textarea, input { font: inherit; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 20px; border-bottom: 2px solid #2d2b45; }
+  h1 { margin: 0 10px 0 0; font-size: 22px; font-weight: 800; letter-spacing: 0.5px; line-height: 1; }
+  h1 b { color: var(--red); }
+  h1 span { font-size: 12px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-left: 8px; }
+  select { background: #26243b; color: var(--cream); border: 1px solid #45426a; border-radius: 4px; padding: 5px 6px; max-width: 200px; }
+  .small { font-size: 13px; color: var(--dim); }
+  #meter { width: 120px; height: 9px; background: #26243b; border-radius: 5px; overflow: hidden; }
+  #meter i { display: block; height: 100%; width: 0; background: var(--teal); }
+  #how { margin: 14px 20px 0; padding: 12px 16px; background: #26243b; border-radius: 4px; max-width: 1100px; }
+  #how summary { cursor: pointer; font-weight: 700; color: var(--gold); }
+  #how p { margin: 8px 0 0; }
+  main { display: grid; grid-template-columns: 220px minmax(0, 1.6fr) minmax(290px, 1fr); gap: 22px; padding: 18px 20px 60px; align-items: start; }
+  @media (max-width: 1150px) { main { grid-template-columns: 220px minmax(0, 1fr); } #brief { grid-column: 2; } }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } #brief { grid-column: 1; } }
+  nav button { display: block; width: 100%; text-align: left; margin: 0 0 9px; padding: 9px 12px; background: #26243b; color: var(--cream); border: 0; border-left: 5px solid #45426a; border-radius: 3px; cursor: pointer; }
+  nav button:hover { background: #2f2c49; }
+  nav button.on { background: var(--cream); color: var(--ink); border-left-color: var(--red); }
+  nav button b { display: block; font-size: 17px; }
+  nav button i { font-style: normal; font-size: 12px; opacity: 0.75; }
+  nav button.has { border-left-color: var(--teal); }
+  nav .foot { margin-top: 16px; }
+  #stage { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden; box-shadow: 8px 8px 0 var(--red); margin: 0 8px 22px 0; }
+  #clip { width: 100%; height: 100%; display: block; object-fit: contain; }
+  #me { position: absolute; right: 5.2%; bottom: 9.3%; width: 11.5%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #111; transform: scaleX(-1); }
+  #me.off { display: none; }
+  #cd { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 150px; font-weight: 800; background: #1c1b2ecc; }
+  #live { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: none; align-items: center; gap: 8px; padding: 3px 10px; background: var(--red); color: #fff; font-weight: 800; letter-spacing: 2px; border-radius: 3px; }
+  #live.on { display: flex; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: 0.55; } }
+  #bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  #bar button { padding: 9px 18px; border-radius: 4px; border: 0; cursor: pointer; font-weight: 800; }
+  #rec { background: var(--red); color: #fff; } #rec:disabled, #stop:disabled { opacity: 0.35; cursor: default; }
+  #stop { background: var(--cream); color: var(--ink); }
+  #watch { background: #26243b; color: var(--cream); font-weight: 400 !important; }
+  #clock { font: 700 20px ui-monospace, monospace; min-width: 70px; }
+  #brief { display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--cream); color: var(--ink); border-radius: 4px; padding: 14px 18px; }
+  .card h2 { margin: 0 0 2px; font-size: 26px; font-weight: 800; line-height: 1.15; }
+  .card .tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .card p { margin: 8px 0; font-size: 17px; }
+  .card ul { margin: 6px 0 4px; padding-left: 20px; } .card li { margin: 3px 0; }
+  .card.facts { background: #26243b; color: var(--cream); font-size: 14px; }
+  .card.facts .tag { color: var(--gold); }
+  h3 { margin: 24px 0 8px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+  .take { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 14px; align-items: start; background: #26243b; border-radius: 4px; padding: 10px; margin-bottom: 10px; border-left: 5px solid #45426a; }
+  .take.pick { border-left-color: var(--teal); }
+  .take video { width: 200px; border-radius: 3px; background: #000; }
+  .take input { width: 100%; max-width: 520px; background: #1c1b2e; color: var(--cream); border: 1px solid #45426a; border-radius: 4px; padding: 5px 8px; margin: 6px 0; }
+  .take button { background: #1c1b2e; color: var(--cream); border: 1px solid #45426a; border-radius: 4px; padding: 4px 10px; cursor: pointer; margin-right: 6px; }
+  .ok { color: #6fd3a8; } .bad { color: #ff8f7c; }
+  textarea { width: 100%; max-width: 760px; height: 90px; background: #26243b; color: var(--cream); border: 1px solid #45426a; border-radius: 4px; padding: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PARK <b>LIFE</b><span>the studio</span></h1>
+  <select id="mic" title="microphone"></select>
+  <select id="cam" title="camera"></select>
+  <div id="meter" title="microphone level"><i></i></div>
+  <label class="small"><input type="checkbox" id="clean"> mic cleanup</label>
+  <label class="small"><input type="checkbox" id="count" checked> 3-2-1</label>
+  <button id="open" style="background:#26243b;color:var(--cream);border:1px solid #45426a;border-radius:4px;padding:5px 12px;cursor:pointer">turn on mic + camera</button>
+</header>
+
+<details id="how" open>
+  <summary>How this works</summary>
+  <p>Six short bits. For each one: read the suggestion, press <b>● Record</b> (or <b>R</b>), and talk while the pictures play. Press <b>■ Stop</b> (or <b>S</b> / <b>Esc</b>) when you've said your piece. The takes send themselves to me.</p>
+  <p>Nothing here is a script. The suggestions are what the pictures are about and a few things you <i>could</i> say; say it your own way, skip what doesn't interest you, add what does. Pauses, restarts, "um, let me say that again" are all fine: I cut. If you wander off to something that isn't on the screen, good: the pictures are filmed to order, so I'll re-film them to fit what you said. If the pictures run out, they start again; keep talking.</p>
+  <p>Twenty seconds to a minute a bit is plenty (the whole video wants to be three to five minutes), but there's no limit. Do a bit again as often as you like: I use the latest take of each bit unless you ★ another.</p>
+</details>
+
+<main>
+  <nav id="nav"></nav>
+  <section>
+    <div id="stage">
+      <video id="clip" muted playsinline loop preload="auto"></video>
+      <video id="me" muted playsinline autoplay class="off"></video>
+      <div id="live">● REC</div>
+      <div id="cd"></div>
+    </div>
+    <div id="bar">
+      <button id="rec">● Record</button>
+      <button id="stop" disabled>■ Stop</button>
+      <span id="clock">0:00</span>
+      <button id="watch">▶ just watch the pictures</button>
+      <span id="status" class="small"></span>
+    </div>
+    <h3>Takes of this bit <span class="small" style="text-transform:none;letter-spacing:0">(kept in this browser, and sent to Claude)</span></h3>
+    <div id="takes"></div>
+    <h3>Anything else for Claude <span class="small" style="text-transform:none;letter-spacing:0">(optional; saves as you type)</span></h3>
+    <textarea id="notes" placeholder="e.g. 'use the second half of the winter take', 'show the shirt', 'skip the night bit'…"></textarea>
+    <div id="nst" class="small"></div>
+  </section>
+  <aside id="brief"></aside>
+</main>
+<script src="park-life-studio.js"></script>
+</body>
+</html>

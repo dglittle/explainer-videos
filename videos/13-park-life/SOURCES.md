@@ -4,7 +4,8 @@
   repo: https://github.com/dglittle/park-life (MIT). Build them there with `python3 build.py` and copy `dist/park-life.html` to
   `park.html` and `dist/park-life-lab.html` to `lab.html`.
 - **The shirt** (`shirt/frame.png`, and the card made from it): a frame of someone else's YouTube video, shown for 13 seconds
-  as the thing that started it. Which video isn't recorded, the design isn't ours, and it isn't redistributed here.
+  as the thing that started it. Greg says it was a reaction
+  video to Maphra; which one isn't known (he decided it wasn't worth the search). The design isn't ours, and it isn't redistributed here.
   `shirt/card.html` shows how the card was made from it.
 - **The sound font** (216 MB; MIT licensed): MuseScore_General.sf2,
   https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf2 . Played with FluidSynth

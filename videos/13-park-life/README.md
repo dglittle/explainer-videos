@@ -151,3 +151,26 @@ about 5,900 lines of JavaScript, no libraries, no image files. The band plays at
       `token-expired-2026-12-18.json`, `node auth.js`, Greg signed in at the Mac. Description: `final/desc.txt`.
       The park repo was pushed first (night, and the README's "Where things stand"), so the links show night.
 - [x] collected into `explainer-videos/videos/13-park-life` with `work/collect-13.py`
+
+## Landing (18 Dec)
+
+Greg: "could you please prepare this flight for landing? (maybe put anything that worth it into ~/kb?)"
+
+Where everything is now:
+
+- **The video:** https://youtu.be/M5x-F2kBX9o. The 1080p master is `mac:~/park-video-render/park-life-2.mp4`
+  (307 MB); that folder (3.3 GB) also holds every filmed clip, the band and Greg's takes, so a new cut needs
+  no filming.
+- **Greg's recordings:** box `~/greg-voice/takes/park1-*` (as uploaded) and `takes/` here.
+- **kb:** two cards, `cards/park-life.md` (the park, tabled; how to pick it up) and `cards/explainer-videos.md`
+  (how the videos get made and what goes wrong).
+- **Still on the bloop shelf:** `park-life-studio.html` (it carries the voice upload key),
+  `park-life-studio-s1…s6.mp4`, `park-life-draft1.mp4`, `park-life-draft2.mp4`. Left there; taking them down
+  is Greg's call.
+- **The shirt:** Greg says it is from someone's reaction video to Maphra; which one isn't known, and he
+  decided not to search.
+
+Cleaned up: three headless Chromes left on the Mac by the shoots (`/tmp/park-shoot-*`) stopped and their
+profiles removed; on the box `clips/` (897 MB, early guide masters, all also on the Mac) and the frame
+folders under `chk/` (about 600 MB) removed. The contact sheets in `chk/` and the last checks in `chk/cut/`
+are kept.
